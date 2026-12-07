@@ -41,3 +41,10 @@ def test_export_pandas():
     emptyobj = BiocFrame(number_of_rows=100)
     pdf = emptyobj.to_pandas()
     assert len(pdf) == len(emptyobj)
+
+
+def test_export_pandas_with_rownames_column():
+    frame = BiocFrame({"rownames": ["tumor", "normal"]}, row_names=["s1", "s2"])
+    result = frame.to_pandas()
+    assert result.index.tolist() == ["s1", "s2"]
+    assert result["rownames"].tolist() == ["tumor", "normal"]

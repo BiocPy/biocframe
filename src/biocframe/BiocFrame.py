@@ -1416,7 +1416,7 @@ class BiocFrame(ut.BiocObject):
         from pandas import DataFrame
 
         if len(self.column_names) > 0:
-            _data_copy = self.flatten(as_type="dict")
+            _data_copy = self.flatten(as_type="dict", include_row_names=False)
             _idx = list(self._row_names) if self._row_names is not None else None
             return DataFrame(data=_data_copy, index=_idx)
         else:
@@ -1491,7 +1491,12 @@ class BiocFrame(ut.BiocObject):
     ######>> Miscellaneous <<######
     ###############################
 
-    def flatten(self, as_type: Literal["dict", "biocframe"] = "dict", delim: str = ".") -> dict[str, Any] | BiocFrame:
+    def flatten(
+        self,
+        as_type: Literal["dict", "biocframe"] = "dict",
+        delim: str = ".",
+        include_row_names: bool = True,
+    ) -> dict[str, Any] | BiocFrame:
         """Flatten a nested BiocFrame object.
 
         Args:
@@ -1502,10 +1507,14 @@ class BiocFrame(ut.BiocObject):
             delim:
                 Delimiter to join nested column names. Defaults to `"."`.
 
+            include_row_names:
+                Whether to include row names as a ``"rownames"`` key when
+                ``as_type`` is ``"dict"``. Defaults to ``True``.
+
         Returns:
             An object with the type specified by ``as_type`` argument.
-            If ``as_type`` is `dict`, an additional column "rownames" is added if the object
-            contains row names.
+            If ``as_type`` is `dict` and ``include_row_names`` is ``True``,
+            an additional column "rownames" is added if the object contains row names.
         """
 
         if as_type not in ["dict", "biocframe"]:
@@ -1515,7 +1524,7 @@ class BiocFrame(ut.BiocObject):
         for col in list(self.get_column_names()):
             _cold = self.column(col)
             if isinstance(_cold, BiocFrame):
-                _res = _cold.flatten(as_type=as_type)
+                _res = _cold.flatten(as_type=as_type, delim=delim, include_row_names=include_row_names)
                 for k in _res.keys():
                     _data_copy[f"{col}{delim}{k}"] = _res[k]
             elif isinstance(_cold, ut.Factor):
@@ -1526,7 +1535,7 @@ class BiocFrame(ut.BiocObject):
         if as_type == "biocframe":
             return BiocFrame(_data_copy, row_names=self._row_names)
 
-        if self._row_names is not None:
+        if include_row_names and self._row_names is not None:
             _data_copy["rownames"] = self._row_names
 
         return _data_copy
