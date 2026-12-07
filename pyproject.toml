@@ -102,7 +102,7 @@ docstring-code-line-length = 20
 strict = true
 
 [tool.pytest.ini_options]
-addopts = "--cov --cov-report term-missing"
+addopts = "--cov=biocframe --cov-report term-missing"
 testpaths = [
     "tests",
 ]

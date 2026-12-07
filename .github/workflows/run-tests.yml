@@ -49,7 +49,7 @@ jobs:
       - name: Run tests
         run: >-
           tox
-          -- -rFEx --durations 10 --color yes --cov --cov-branch --cov-report=xml  # pytest args
+          -- -rFEx --durations 10 --color yes --cov=biocframe --cov-branch --cov-report=xml  # pytest args
 
       - name: Check for codecov token availability
         id: codecov-check
