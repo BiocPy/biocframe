@@ -1,9 +1,10 @@
 # Changelog
 
-## Version 0.8.0 - 0.8.2
+## Version 0.8.0 - 0.8.3
 
 - Package migrated to hatch+uv using the `hatchit` package.
 - Fix `to_pandas()` overwriting a data column named "rownames" when row names are set; since row names are already assigned as the pandas index.
+- Fix deepcopy bugs and coverage reports.
 
 ## Version 0.7.0 - 0.7.3
 
