@@ -53,7 +53,7 @@ optional = [
 ]
 testing = [
     "pandas",
-    "polars0",
+    "polars",
     "pytest",
     "pytest-cov",
 ]
