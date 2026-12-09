@@ -33,8 +33,8 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "biocutils>=0.3.3",
-    "numpy>=1.26.0",
+    "biocutils>=0.5.2",
+    "numpy",
 ]
 
 [project.license]
@@ -48,15 +48,14 @@ Source = "https://github.com/BiocPy/biocframe"
 
 [project.optional-dependencies]
 optional = [
-    "pandas>=2.0.0",
-    "polars>=0.20.0",
+    "pandas",
+    "polars",
 ]
 testing = [
-    "pandas>=2.0.0",
-    "polars>=0.20.0",
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "setuptools>=68.0.0",
+    "pandas",
+    "polars",
+    "pytest",
+    "pytest-cov",
 ]
 
 [build-system]
@@ -102,7 +101,7 @@ docstring-code-line-length = 20
 strict = true
 
 [tool.pytest.ini_options]
-addopts = "--cov --cov-report term-missing"
+addopts = "--cov=biocframe --cov-report term-missing"
 testpaths = [
     "tests",
 ]
